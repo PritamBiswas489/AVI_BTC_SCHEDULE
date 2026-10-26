@@ -11,6 +11,7 @@ export default function TimeStep({ dateLabel, slots, selectedTime, onSelectTime,
       </div>
 
       <h2 className={styles.sectionTitle}>בחרו שעה לשיחה</h2>
+      <p className={styles.timezoneNote}>שעון ישראל</p>
       {available.length ? (
         <div className={styles.slotGrid}>
           {available.map(slot => (

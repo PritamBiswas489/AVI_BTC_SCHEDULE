@@ -32,9 +32,11 @@ export default function DateStep({ availableDates, selectedDate, onSelectDate, o
   return (
     <section className={styles.card}>
       <div className={styles.calendarHeader}>
-        <button type="button" className={styles.iconButton} onClick={() => moveMonth(1)} aria-label="חודש הבא">‹</button>
+      <button type="button" className={styles.iconButton} onClick={() => moveMonth(-1)} aria-label="חודש קודם">‹</button>  
         <h2>{monthLabel}</h2>
-        <button type="button" className={styles.iconButton} onClick={() => moveMonth(-1)} aria-label="חודש קודם">›</button>
+        
+
+        <button type="button" className={styles.iconButton} onClick={() => moveMonth(1)} aria-label="חודש הבא">›</button>
       </div>
 
       <div className={styles.weekdays}>
