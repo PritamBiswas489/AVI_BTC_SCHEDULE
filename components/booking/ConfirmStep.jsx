@@ -1,7 +1,7 @@
 import styles from './booking.module.css';
-import { formatTime } from './formatTime.js';
+import { formatTime, addMinutesToTime } from './formatTime.js';
 
-export default function ConfirmStep({ dateLabel, time, duration, timezoneLabel, onBack, onConfirm, loading }) {
+export default function ConfirmStep({ dateLabel, time, intervalTime, duration, timezoneLabel, onBack, onConfirm, loading }) {
   return (
     <section className={styles.card}>
       <div className={styles.confirmIcon}>✓</div>
@@ -9,7 +9,7 @@ export default function ConfirmStep({ dateLabel, time, duration, timezoneLabel, 
 
       <div className={styles.detailsCard}>
         <Detail icon="📅" label="תאריך" value={dateLabel} />
-        <Detail icon="◷" label="שעה" value={formatTime(time)} />
+        <Detail icon="◷" label="שעה" value={`${formatTime(time)} - ${formatTime(addMinutesToTime(time, intervalTime))}`} />
       </div>
 
       <div className={styles.infoBox}>ⓘ <span>לאחר האישור, ניצור את השיחה במועד שבחרתם.</span></div>

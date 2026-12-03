@@ -147,6 +147,7 @@ export default function BookingFlow({ token }) {
             <ConfirmStep
               dateLabel={selectedDateLabel}
               time={selectedTime}
+              intervalTime={intervalTime}
               duration={booking?.durationMinutes || 20}
               timezoneLabel={booking?.timezoneLabel || booking?.timezone || 'Thailand'}
               onBack={() => setStep(STEP_TIME)}
@@ -156,7 +157,7 @@ export default function BookingFlow({ token }) {
           )}
 
           {step === STEP_SUCCESS && (
-            <SuccessStep appointment={result}  />
+            <SuccessStep intervalTime={intervalTime} appointment={result}  />
           )}
         </div>
       </section>

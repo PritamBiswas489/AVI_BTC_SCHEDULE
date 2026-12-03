@@ -1,7 +1,7 @@
 import styles from './booking.module.css';
-import { formatTime } from './formatTime.js';
+import { formatTime, addMinutesToTime } from './formatTime.js';
 
-export default function SuccessStep({ appointment }) {
+export default function SuccessStep({ appointment, intervalTime }) {
   const dateLabel = appointment?.bookingDate.split('T')?.[0].split('-').reverse().join('-');
 
   return (
@@ -11,7 +11,7 @@ export default function SuccessStep({ appointment }) {
 
       <div className={styles.detailsCard}>
         <div className={styles.detailRow}><span className={styles.detailIcon}>📅</span><span className={styles.detailLabel}>תאריך:</span><strong className={styles.detailValue}>{dateLabel}</strong></div>
-        <div className={styles.detailRow}><span className={styles.detailIcon}>◷</span><span className={styles.detailLabel}>שעה:</span><strong className={styles.detailValue}>{formatTime(appointment?.bookingTime)}</strong></div>
+        <div className={styles.detailRow}><span className={styles.detailIcon}>◷</span><span className={styles.detailLabel}>שעה:</span><strong className={styles.detailValue}>{formatTime(appointment?.bookingTime)} - {formatTime(addMinutesToTime(appointment?.bookingTime, intervalTime))}</strong></div>
         {/* <div className={styles.detailRow}><span className={styles.detailIcon}>☎</span><span className={styles.detailLabel}>משך השיחה:</span><strong className={styles.detailValue}>{appointment?.durationMinutes || 20} דקות</strong></div> */}
       </div>
 
