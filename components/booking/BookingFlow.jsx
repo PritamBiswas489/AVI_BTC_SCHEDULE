@@ -18,6 +18,7 @@ export default function BookingFlow({ token }) {
   const [booking, setBooking] = useState(null);
   const [availableDates, setAvailableDates] = useState([]);
   const [slots, setSlots] = useState([]);
+  const [intervalTime, setIntervalTime] = useState([]);
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
   const [result, setResult] = useState(null);
@@ -61,6 +62,7 @@ export default function BookingFlow({ token }) {
       const body = await response.json();
       if (!response.ok) throw new Error(body?.message || 'לא ניתן לטעון שעות זמינות.');
       setSlots(body?.data || []);
+      setIntervalTime(body?.callSlotIntervalMinutes || []);
       setSelectedTime('');
       setStep(STEP_TIME);
     } catch (err) {
@@ -133,6 +135,7 @@ export default function BookingFlow({ token }) {
             <TimeStep
               dateLabel={selectedDateLabel}
               slots={slots}
+              intervalTime={intervalTime}
               selectedTime={selectedTime}
               onSelectTime={setSelectedTime}
               onBack={() => setStep(STEP_DATE)}

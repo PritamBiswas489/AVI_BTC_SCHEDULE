@@ -1,7 +1,7 @@
 import styles from './booking.module.css';
-import { formatTime } from './formatTime.js';
+import { addMinutesToTime, formatTime } from './formatTime.js';
 
-export default function TimeStep({ dateLabel, slots, selectedTime, onSelectTime, onBack, onContinue }) {
+export default function TimeStep({ dateLabel, slots, intervalTime, selectedTime, onSelectTime, onBack, onContinue }) {
   const available = slots.filter(slot => slot.available !== false);
   return (
     <section className={styles.card}>
@@ -10,7 +10,8 @@ export default function TimeStep({ dateLabel, slots, selectedTime, onSelectTime,
         <div><small>התאריך שנבחר:</small><strong>{dateLabel}</strong></div>
       </div>
 
-      <h2 className={styles.sectionTitle}>בחרו שעה לשיחה</h2>
+      <h2 className={styles.sectionTitle}>בחרו טווח שעות לשיחה</h2>
+      <h2 className={styles.timezoneNote}>נציג שלנו ייצור איתכם קשר במהלך טווח השעות שתבחרו.</h2>
       <p className={styles.timezoneNote}>שעון ישראל</p>
       {available.length ? (
         <div className={styles.slotGrid}>
@@ -21,7 +22,7 @@ export default function TimeStep({ dateLabel, slots, selectedTime, onSelectTime,
               className={`${styles.slotButton} ${selectedTime === slot.time ? styles.slotSelected : ''}`}
               onClick={() => onSelectTime(slot.time)}
             >
-              {formatTime(slot.time)}
+              {formatTime(slot.time)} - {formatTime(addMinutesToTime(slot.time, intervalTime))}
             </button>
           ))}
         </div>
